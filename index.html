@@ -17,5 +17,23 @@
         <span class="bootstrap-status">正在加载</span>
       </main>
     </div>
+    <script>
+      // The entry bundle can fail before its own catch handler runs; keep an actionable fallback.
+      window.setTimeout(function () {
+        var state = document.querySelector('#root .bootstrap-state');
+        if (!state || !state.querySelector('.bootstrap-spinner')) return;
+        state.setAttribute('role', 'alert');
+        state.replaceChildren();
+        var message = document.createElement('p');
+        message.textContent = '加载时间较长，请检查网络后刷新页面。';
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = '刷新页面';
+        button.addEventListener('click', function () {
+          location.reload();
+        });
+        state.append(message, button);
+      }, 20000);
+    </script>
   </body>
 </html>
